@@ -1,0 +1,47 @@
+# Data layer: Postgres + Redis. Start this one FIRST, it creates the shared network.
+#
+#   docker compose -f db.docker-compose.yml up -d
+#   docker compose -f app.docker-compose.yml up -d --build
+#   docker compose -f ui.docker-compose.yml up -d --build
+#
+# Stop in reverse order (ui -> app -> db).
+
+name: shopsphere-db
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ecom}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_db}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # creates auth_db, product_db, order_db, payment_db on first start
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:-change_me_redis}", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $${REDIS_PASSWORD:-change_me_redis} ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+
+# Shared by the db, app and ui stacks so containers can reach each other by service name.
+networks:
+  default:
+    name: shopsphere-net

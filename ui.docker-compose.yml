@@ -1,0 +1,31 @@
+# Frontends: storefront, seller portal, admin portal (nginx serving the SPA and proxying /api).
+# Needs the app stack running first: nginx resolves the "api-gateway" host name on startup.
+#
+#   docker compose -f ui.docker-compose.yml up -d --build
+
+name: shopsphere-ui
+
+services:
+  storefront:
+    build: ./frontends/storefront
+    ports:
+      - "3000:8080"
+    restart: unless-stopped
+
+  seller-portal:
+    build: ./frontends/seller-portal
+    ports:
+      - "3001:8080"
+    restart: unless-stopped
+
+  admin-portal:
+    build: ./frontends/admin-portal
+    ports:
+      - "3002:8080"
+    restart: unless-stopped
+
+# Created by db.docker-compose.yml
+networks:
+  default:
+    name: shopsphere-net
+    external: true
