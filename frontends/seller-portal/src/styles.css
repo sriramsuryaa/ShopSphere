@@ -1,0 +1,73 @@
+:root {
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --text: #1c2430;
+  --muted: #5b6676;
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --danger: #b91c1c;
+  --ok: #15803d;
+  --border: #d9dee5;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+a { color: var(--primary); }
+h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+h2 { font-size: 1.2rem; }
+
+.nav { background: #0f172a; color: #fff; display: flex; align-items: center; gap: 1.25rem; padding: 0.75rem 1.5rem; flex-wrap: wrap; }
+.nav a, .nav button.link { color: #e2e8f0; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+.nav a:hover, .nav a.active, .nav button.link:hover { color: #fff; text-decoration: underline; }
+.nav .brand { font-weight: 700; font-size: 1.2rem; color: #fff; }
+.nav .spacer { flex: 1; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+.product-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.product-card img, .detail img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; background: #e5e7eb; }
+.price { font-weight: 700; font-size: 1.1rem; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+.stack > * + * { margin-top: 0.75rem; }
+
+label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
+input, select, textarea { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; font: inherit; background: #fff; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #93c5fd; outline-offset: 1px; }
+.form { max-width: 420px; }
+.form.wide { max-width: 640px; }
+
+button, .btn { background: var(--primary); color: #fff; border: 0; border-radius: 8px; padding: 0.55rem 1rem; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover:not(:disabled), .btn:hover { background: var(--primary-dark); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button.secondary { background: #e5e7eb; color: var(--text); }
+button.secondary:hover:not(:disabled) { background: #d1d5db; }
+button.danger { background: var(--danger); }
+button.small { padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+
+.error { color: var(--danger); background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 0.6rem 0.8rem; }
+.success { color: var(--ok); background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 0.6rem 0.8rem; }
+
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 0.92rem; }
+th { background: #f1f5f9; }
+.table-wrap { overflow-x: auto; }
+
+.badge { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: #e2e8f0; }
+.badge.PAID, .badge.APPROVED, .badge.DELIVERED, .badge.active { background: #dcfce7; color: #166534; }
+.badge.SHIPPED { background: #dbeafe; color: #1e40af; }
+.badge.CANCELLED, .badge.PAYMENT_FAILED, .badge.DECLINED, .badge.disabled { background: #fee2e2; color: #991b1b; }
+.badge.REFUNDED, .badge.PENDING { background: #fef3c7; color: #92400e; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.stat .value { font-size: 1.8rem; font-weight: 700; }
+
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+@media (max-width: 700px) { .detail { grid-template-columns: 1fr; } }
+
+.qty { width: 5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
