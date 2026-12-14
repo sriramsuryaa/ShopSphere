@@ -24,6 +24,29 @@ function createApp({ redis, config }) {
   app.use(morgan(':method :url :status :res[content-length] - :response-time ms'));
   app.use(cookieParser());
 
+  const corsOrigins = new Set(config.corsOrigins || []);
+  app.use((req, res, next) => {
+    const origin = req.get('Origin');
+    const isAllowedOrigin = origin && corsOrigins.has(origin);
+
+    if (isAllowedOrigin) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      res.vary('Origin');
+    }
+
+    const isPreflight = req.method === 'OPTIONS' && req.get('Access-Control-Request-Method');
+    if (!isPreflight) return next();
+    if (!isAllowedOrigin) return res.sendStatus(403);
+
+    res.vary('Access-Control-Request-Method');
+    res.vary('Access-Control-Request-Headers');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS');
+    const requestedHeaders = req.get('Access-Control-Request-Headers');
+    if (requestedHeaders) res.setHeader('Access-Control-Allow-Headers', requestedHeaders);
+    return res.sendStatus(204);
+  });
+
   // ---- health ----
   app.get('/health', (req, res) => res.json({ status: 'ok', service: 'api-gateway' }));
   app.get('/ready', async (req, res) => {

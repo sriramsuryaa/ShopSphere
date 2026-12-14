@@ -11,6 +11,10 @@ const config = {
   port: Number(process.env.PORT || 8080),
   internalToken: required('INTERNAL_TOKEN'),
   sessionTtlSeconds: Number(process.env.SESSION_TTL_SECONDS || 3600),
+  corsOrigins: (process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
   services: {
     auth: process.env.AUTH_SERVICE_URL || 'http://localhost:4001',
     product: process.env.PRODUCT_SERVICE_URL || 'http://localhost:4002',

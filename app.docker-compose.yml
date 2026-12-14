@@ -80,6 +80,7 @@ services:
       <<: *service-env
       PORT: 8080
       SESSION_TTL_SECONDS: ${SESSION_TTL_SECONDS:-3600}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
       AUTH_SERVICE_URL: http://auth-service:4001
       PRODUCT_SERVICE_URL: http://product-service:4002
       ORDER_SERVICE_URL: http://order-service:4003
